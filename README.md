@@ -7,7 +7,7 @@ A lightweight web app for pairwise video labeling and comparison. Video pairs ar
 ## Quick Start
 
 ### 1. Prerequisites
-Ensure you have [uv](https://docs.astral.sh/uv/) (or Python 3.14+ with `pip`) installed.
+Ensure you have [uv](https://docs.astral.sh/uv/) installed.
 
 ### 2. Configuration
 Create a `.env` file in the root directory with your access code:
@@ -19,11 +19,6 @@ CODE="your_access_code"
 Using `uv`:
 ```bash
 uv sync
-```
-
-Or using `pip`:
-```bash
-pip install -r requirements.txt
 ```
 
 ### 4. Run Locally
