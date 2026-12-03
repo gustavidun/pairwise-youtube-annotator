@@ -2,8 +2,8 @@
 <html>
 
 <head>
-    <link rel="stylesheet" href="style.css?v=2">
-    <script src="script.js?v=3" defer></script>
+    <link rel="stylesheet" href="style.css?v=5">
+    <script src="script.js?v=7" defer></script>
 </head>
 
 <body>
@@ -15,10 +15,14 @@
                 title="YouTube video player" frameborder="0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-            <button onclick="chooseVideo('A')">Video A</button>
+            <label class="not-political-label">
+                <input type="checkbox" id="video-a-not-political"> Not political
+            </label>
+            <button id="video-a-btn" onclick="chooseVideo('A')">Video A</button>
             <div class="metadata">
                 <span id="video-a-title"></span>
-                <span id="video-a-channel"><a id="video-a-channel-link" target="_blank" rel="noopener noreferrer"></a></span>
+                <span id="video-a-channel"><a id="video-a-channel-link" target="_blank"
+                        rel="noopener noreferrer"></a></span>
                 <span id="video-a-description"></span>
                 <span id="video-a-tags"></span>
             </div>
@@ -28,14 +32,19 @@
                 title="YouTube video player" frameborder="0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-            <button onclick="chooseVideo('B')">Video B</button>
+            <label class="not-political-label">
+                <input type="checkbox" id="video-b-not-political"> Not political
+            </label>
+            <button id="video-b-btn" onclick="chooseVideo('B')">Video B</button>
             <div class="metadata">
                 <span id="video-b-title"></span>
-                <span id="video-b-channel"><a id="video-b-channel-link" target="_blank" rel="noopener noreferrer"></a></span>
+                <span id="video-b-channel"><a id="video-b-channel-link" target="_blank"
+                        rel="noopener noreferrer"></a></span>
                 <span id="video-b-description"></span>
                 <span id="video-b-tags"></span>
             </div>
         </div>
+        <button class="skip-button" onclick="skipPair()">Next pair</button>
         <span class="progress-snippet">0 / 100</span>
         <div class="progress-bar">
             <div></div>

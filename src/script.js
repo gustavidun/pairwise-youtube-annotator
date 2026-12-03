@@ -34,7 +34,12 @@ function formatTags(rawTags) {
 async function loadPair() {
     console.log("[script.js] loadPair() starting with lean:", currentLean);
     try {
-        const response = await fetch(`/fetch_pair?lean=${currentLean}`);
+        const response = await fetch(`/fetch_pair?lean=${currentLean}&coder_id=${encodeURIComponent(coderId || "")}`);
+        if (response.status === 404) {
+            const heading = document.querySelector("h1");
+            if (heading) heading.textContent = "All pairs labeled! Thank you.";
+            return;
+        }
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
         }
@@ -88,13 +93,38 @@ async function loadPair() {
         if (descB) descB.textContent = data.video_b_description || "";
         if (tagsB) tagsB.textContent = formatTags(data.video_b_tags);
 
+        const cbA = document.getElementById("video-a-not-political");
+        const cbB = document.getElementById("video-b-not-political");
+        if (cbA) cbA.checked = false;
+        if (cbB) cbB.checked = false;
+        syncChoiceButtons();
+
         updateProgress();
     } catch (error) {
         console.error("[script.js] Failed to load pair:", error);
     }
 }
 
-async function chooseVideo(choice) {
+function syncChoiceButtons() {
+    const anyNotPolitical =
+        (document.getElementById("video-a-not-political")?.checked ?? false) ||
+        (document.getElementById("video-b-not-political")?.checked ?? false);
+    const btnA = document.getElementById("video-a-btn");
+    const btnB = document.getElementById("video-b-btn");
+    if (btnA) btnA.disabled = anyNotPolitical;
+    if (btnB) btnB.disabled = anyNotPolitical;
+}
+
+function getPoliticalFlags() {
+    const notPolA = document.getElementById("video-a-not-political")?.checked ?? false;
+    const notPolB = document.getElementById("video-b-not-political")?.checked ?? false;
+    return {
+        video_a_political: !notPolA,
+        video_b_political: !notPolB,
+    };
+}
+
+async function submitAnnotation(winner = null) {
     if (!coderId || !accessCode) {
         alert("Credentials required. Redirecting to start page.");
         window.location.replace("index.html");
@@ -103,7 +133,7 @@ async function chooseVideo(choice) {
 
     if (currentPair) {
         try {
-            const winner = choice === "A" ? currentPair.video_a : currentPair.video_b;
+            const { video_a_political, video_b_political } = getPoliticalFlags();
             await fetch("/submit", {
                 method: "POST",
                 headers: {
@@ -117,6 +147,8 @@ async function chooseVideo(choice) {
                     video_b: currentPair.video_b,
                     winner: winner,
                     question: currentPair.question,
+                    video_a_political: video_a_political,
+                    video_b_political: video_b_political,
                 }),
             });
         } catch (error) {
@@ -127,8 +159,25 @@ async function chooseVideo(choice) {
     await loadPair();
 }
 
-if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", loadPair);
-} else {
+async function chooseVideo(choice) {
+    const winner = currentPair
+        ? (choice === "A" ? currentPair.video_a : currentPair.video_b)
+        : null;
+    await submitAnnotation(winner);
+}
+
+async function skipPair() {
+    await submitAnnotation(null);
+}
+
+function initPage() {
+    document.getElementById("video-a-not-political")?.addEventListener("change", syncChoiceButtons);
+    document.getElementById("video-b-not-political")?.addEventListener("change", syncChoiceButtons);
     loadPair();
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initPage);
+} else {
+    initPage();
 }

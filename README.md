@@ -21,6 +21,9 @@ uv run fastapi dev src/main.py
 ```
 Open **[http://localhost:8000](http://localhost:8000)** in your browser.
 
+### 4. Export Annotations
+The notebook, `nbs/db_to_parquet.ipynb` converts the sqlite annotations to a parquet file.
+
 ---
 
 

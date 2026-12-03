@@ -26,13 +26,19 @@ with sqlite3.connect(DB_PATH) as conn:
             video_a TEXT,
             video_b TEXT,
             winner TEXT,
-            question TEXT
+            question TEXT,
+            video_a_political BOOLEAN DEFAULT 1,
+            video_b_political BOOLEAN DEFAULT 1
         )
     """)
-    # Ensure coder_id exists if table was previously initialized without it
+    # Ensure schema columns exist if table was previously initialized without them
     existing_cols = [c[1] for c in conn.execute("PRAGMA table_info(annotations);").fetchall()]
     if "coder_id" not in existing_cols:
         conn.execute("ALTER TABLE annotations ADD COLUMN coder_id TEXT;")
+    if "video_a_political" not in existing_cols:
+        conn.execute("ALTER TABLE annotations ADD COLUMN video_a_political BOOLEAN DEFAULT 1;")
+    if "video_b_political" not in existing_cols:
+        conn.execute("ALTER TABLE annotations ADD COLUMN video_b_political BOOLEAN DEFAULT 1;")
 
 app = FastAPI()
 
@@ -93,8 +99,10 @@ class Submission(BaseModel):
     session_id: str
     video_a: str
     video_b: str
-    winner: str
+    winner: str | None = None
     question: str
+    video_a_political: bool = True
+    video_b_political: bool = True
 
 @app.post("/submit")
 def submit(data: Submission):
@@ -104,8 +112,20 @@ def submit(data: Submission):
         raise HTTPException(status_code=400, detail="Coder ID is required")
     with sqlite3.connect(DB_PATH) as conn:
         conn.execute(
-            "INSERT INTO annotations (coder_id, session_id, video_a, video_b, winner, question) VALUES (?, ?, ?, ?, ?, ?)",
-            (data.coder_id, data.session_id, data.video_a, data.video_b, data.winner, data.question),
+            """
+            INSERT INTO annotations (coder_id, session_id, video_a, video_b, winner, question, video_a_political, video_b_political)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                data.coder_id,
+                data.session_id,
+                data.video_a,
+                data.video_b,
+                data.winner,
+                data.question,
+                data.video_a_political,
+                data.video_b_political,
+            ),
         )
     return {"status": "ok"}
 
