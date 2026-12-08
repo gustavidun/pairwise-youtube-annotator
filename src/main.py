@@ -1,5 +1,6 @@
 from pydantic import BaseModel
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from pathlib import Path
@@ -128,6 +129,10 @@ def submit(data: Submission):
             ),
         )
     return {"status": "ok"}
+
+@app.get("/instructions.png")
+def get_instructions_image():
+    return FileResponse(BASE_DIR / "data/instructions.png")
 
 app.mount("/", StaticFiles(directory=BASE_DIR / "src", html=True), name="static")
 

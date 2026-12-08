@@ -20,6 +20,14 @@ p {
     margin-right: auto;
 }
 
+.instructions-img {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 2rem;
+    margin-bottom: 3rem;
+    border: 1px solid #ccc;
+}
+
 input {
     margin-top: 1rem;
     padding: 1rem;

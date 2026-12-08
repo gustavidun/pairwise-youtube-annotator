@@ -111,8 +111,10 @@ function syncChoiceButtons() {
         (document.getElementById("video-b-not-political")?.checked ?? false);
     const btnA = document.getElementById("video-a-btn");
     const btnB = document.getElementById("video-b-btn");
+    const nextBtn = document.getElementById("next-pair-btn");
     if (btnA) btnA.disabled = anyNotPolitical;
     if (btnB) btnB.disabled = anyNotPolitical;
+    if (nextBtn) nextBtn.disabled = !anyNotPolitical;
 }
 
 function getPoliticalFlags() {

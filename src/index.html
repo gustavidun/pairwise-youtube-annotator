@@ -2,7 +2,7 @@
 <html>
 
 <head>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=6">
     <script>
         async function submitAccessCode() {
             const codeInput = document.getElementById("code-input");
@@ -96,6 +96,7 @@
         <input type="text" id="coder-id-input" placeholder="Enter Coder ID"
             onkeydown="if(event.key==='Enter') submitCoderId()">
         <button id="submit-button" onclick="submitCoderId()">Start</button>
+        <img src="instructions.png" alt="Annotation interface instructions" class="instructions-img">
     </div>
 </body>
 
