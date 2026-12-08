@@ -10,10 +10,11 @@ A lightweight web app for pairwise video labeling and comparison. Video pairs ar
 Ensure you have [uv](https://docs.astral.sh/uv/) installed.
 
 ### 2. Configuration
-Create a `.env` file in the root directory with your access code:
+Create a `.env` file in the root directory with an access code:
 ```env
 CODE="your_access_code"
 ```
+You will be prompted to enter the access code when running the app.
 
 ### 3. Install dependencies
 Using `uv`:
